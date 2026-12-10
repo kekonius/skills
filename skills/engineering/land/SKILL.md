@@ -1,9 +1,9 @@
 ---
-name: ship
-description: "Close the loop on a finished branch: verify, commit, push, open or update the PR, wait for CI, merge, confirm the issues closed, tick the backlog, and clean up the branch. Use when the user says ship, merge, or open the PR, or when implement, implement-spec, or contract-change hands off a reviewed branch."
+name: land
+description: "Close the loop on a finished branch: verify, commit, push, open or update the PR, wait for CI, merge, confirm the issues closed, tick the backlog, and clean up the branch. Use when the user says land, ship, merge, or open the PR, or when implement, implement-spec, or contract-change hands off a reviewed branch."
 ---
 
-# Ship
+# Land
 
 Take the current branch from "done on my machine" to merged on the base branch, with nothing left open behind it. The PR conventions (base branch, merge method, CI checks, backlog file) are in `docs/agents/issue-tracker.md`; if it is missing, tell the user to run `/setup-kekonius-skills`.
 
@@ -21,7 +21,7 @@ Collect the issue numbers from, in order: the argument the user passed, the bran
 
 Run the repo's full verification: the commands `CLAUDE.md` lists, or the steps its CI workflow runs, whichever is more complete. When neither is documented, call the Skill tool with "stack-conventions" and run the pack's default verify commands. Whatever enforces the repo's architecture rules runs as part of verification, never skipped: structure tests, compiler visibility, a linter, contract tests (including consumer-driven contract tests between separately deployed services), and latency-budget tests that guard a quality-attribute scenario.
 
-**Stop if** anything is red. Report the failing output and stop; the fix is an `implement` loop, not a shipping step.
+**Stop if** anything is red. Report the failing output and stop; the fix is an `implement` loop, not a landing step.
 
 **Done when:** every check is green and you can name each kind of architecture-rule check that ran.
 
@@ -91,5 +91,5 @@ git branch -D <branch>
 Six lines or fewer, plus one line per contract-impact entry: the PR URL, the merge commit, the issues closed, the backlog task ticked (or "no backlog"), the kinds of architecture-rule check that ran, and each of these that applies:
 
 - **Contract impact: none.** Done.
-- **Contract impact: changes the OpenAPI surface a frontend consumes through a generated client.** The frontend client is now stale. When this ship was reached from `contract-change`, that skill continues; otherwise tell the user to open a session in the frontend repo and run `/contract-change <this PR number>` so the seam gets closed.
+- **Contract impact: changes the OpenAPI surface a frontend consumes through a generated client.** The frontend client is now stale. When this land was reached from `contract-change`, that skill continues; otherwise tell the user to open a session in the frontend repo and run `/contract-change <this PR number>` so the seam gets closed.
 - **Contract impact: any other contract.** For each entry, name the changed contract and its consuming repos, and tell the user each of those repos needs a follow-up change. Nothing here makes that change.

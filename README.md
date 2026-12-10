@@ -1,6 +1,6 @@
 # kekonius-skills
 
-Claude Code skills for one engineer's loop: idea → grilling → spec → tickets → implement → review → ship. Works in any language and any architecture, from a modular monolith to separately deployed services across several repos: language specifics live in stack packs (C#, Rust, Python, TypeScript, React), project rules in per-repo config. GitHub Issues is the tracker.
+Claude Code skills for one engineer's loop: idea → grilling → spec → tickets → implement → review → land. Works in any language and any architecture, from a modular monolith to separately deployed services across several repos: language specifics live in stack packs (C#, Rust, Python, TypeScript, React), project rules in per-repo config. GitHub Issues is the tracker.
 
 Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Same structure, same conventions, skills rewritten for this workflow.
 
@@ -38,8 +38,8 @@ Skills for daily code work.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it as a GitHub issue. No interview, just synthesis, with a contract-impact section.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**: Break a plan, spec, or conversation into tracer-bullet tickets on GitHub: sub-issues of the spec, native blocking edges, an agent brief each, labelled `ready-for-agent`.
 - **[pick-up](./skills/engineering/pick-up/SKILL.md)**: List the `ready-for-agent` frontier, pick a ticket, claim it, branch off a fresh base, and load its brief for `implement`.
-- **[implement](./skills/engineering/implement/SKILL.md)**: Build one ticket: understand, plan with an ordered task list, stop at the approval gate, drive `tdd` slice by slice, record ADRs, verify, `code-review`, then hand off to `ship`.
-- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec AFK on one branch: implementer subagents in worktrees across the ticket frontier, merged back one by one, reviewed, then handed to `ship` as a single PR.
+- **[implement](./skills/engineering/implement/SKILL.md)**: Build one ticket: understand, plan with an ordered task list, stop at the approval gate, drive `tdd` slice by slice, record ADRs, verify, `code-review`, then hand off to `land`.
+- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**: Implement a whole spec AFK on one branch: implementer subagents in worktrees across the ticket frontier, merged back one by one, reviewed, then handed to `land` as a single PR.
 - **[contract-change](./skills/engineering/contract-change/SKILL.md)**: Ship a backend API change and the frontend client regeneration it forces, as two linked PRs, backend first. Run in the backend repo, then in the frontend repo.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues and external PRs through a state machine of triage roles: categorise, verify, grill if needed, and write agent briefs. For issues you didn't create or fully specify.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**: Plan a new module or project, too big for one session, as a shared map of decision tickets on GitHub, resolved one at a time until the way to the destination is clear.
@@ -56,7 +56,7 @@ Skills for daily code work.
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: small interfaces, clean seams, testable through the interface, within the seams the architecture rules fix.
 - **[stack-conventions](./skills/engineering/stack-conventions/SKILL.md)**: How this repo's languages express seams, architecture rules, tests, test doubles, and verify commands, through one pack per language (C#, Rust, Python, TypeScript, React) mapped to paths in `docs/agents/stack.md`. Only the matching packs load.
 - **[quality-attributes](./skills/engineering/quality-attributes/SKILL.md)**: Specify a module's or service's vital few quality attributes as measurable six-part scenarios and pick tactics for them, with a module-integration reference for events and messaging between modules or services, data ownership, sagas, contracts, and splitting or merging services.
-- **[ship](./skills/engineering/ship/SKILL.md)**: Close the loop on a finished branch: verify, commit, push, PR, wait for CI, merge, confirm the issues closed, tick the backlog, clean up. Reached by `implement`, `implement-spec`, and `contract-change`, or by asking to ship.
+- **[land](./skills/engineering/land/SKILL.md)**: Close the loop on a finished branch: verify, commit, push, PR, wait for CI, merge, confirm the issues closed, tick the backlog, clean up. Reached by `implement`, `implement-spec`, and `contract-change`, or by asking to land or merge.
 - **[resolving-merge-conflicts](./skills/engineering/resolving-merge-conflicts/SKILL.md)**: Work through an in-progress git merge or rebase conflict hunk by hunk, resolving by intent traced to each side's primary source, then finish the operation, never `--abort`.
 - **[wizard](./skills/engineering/wizard/SKILL.md)**: Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, credentials or CI secrets, an unfamiliar third-party dashboard, a one-off migration or cutover.
 - **[threat-model](./skills/engineering/threat-model/SKILL.md)**: Facilitate a STRIDE threat model for one endpoint or workflow: asks first, fills gaps second, turns every mitigation into a named test, never writes the model for you.

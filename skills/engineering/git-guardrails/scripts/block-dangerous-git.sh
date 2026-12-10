@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PreToolUse hook for Claude Code: blocks git commands that destroy history or
 # the working tree. Push, merge, and feature-branch deletion stay allowed so the
-# ship skill can do its job. Exit 2 blocks the command; exit 0 lets it run.
+# land skill can do its job. Exit 2 blocks the command; exit 0 lets it run.
 
 INPUT=$(cat)
 COMMAND=$(printf '%s' "$INPUT" | jq -r '.tool_input.command // empty')

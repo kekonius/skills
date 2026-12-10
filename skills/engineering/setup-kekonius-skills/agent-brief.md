@@ -17,7 +17,7 @@ An **agent brief** is the body of a ticket that is `ready-for-agent`, or the las
 
 **Explicit scope boundaries.** State what is out of scope, so the agent neither gold-plates nor guesses about adjacent features.
 
-**Contract impact stated.** List every contract another deployable consumes that the ticket changes (an HTTP API, an integration event or message schema, a shared schema), each with its consuming repos, or say "none". An entry that changes the OpenAPI surface a frontend consumes through a generated client means `ship` is replaced by `contract-change` for this ticket, and the brief says so.
+**Contract impact stated.** List every contract another deployable consumes that the ticket changes (an HTTP API, an integration event or message schema, a shared schema), each with its consuming repos, or say "none". An entry that changes the OpenAPI surface a frontend consumes through a generated client means `land` is replaced by `contract-change` for this ticket, and the brief says so.
 
 ## Template
 

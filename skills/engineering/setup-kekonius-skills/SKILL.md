@@ -27,7 +27,7 @@ Read whatever exists; don't assume:
 - `gh repo view --json defaultBranchRef,squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed,deleteBranchOnMerge,viewerDefaultMergeMethod`: base branch and merge method.
 - `gh label list --limit 200 --json name,description`: which of the five triage roles exist, and which area labels the repo already uses.
 - `git log --oneline -20`: the commit message style in use (conventional-commit prefixes or not).
-- `.github/workflows/`: which checks run on a PR, so `ship` knows what to wait for.
+- `.github/workflows/`: which checks run on a PR, so `land` knows what to wait for.
 - `CLAUDE.md` and `AGENTS.md` at the repo root: does either exist? Is there already an `## Agent skills` section?
 - `CONTEXT.md` and `CONTEXT-MAP.md` at the repo root.
 - ADR directories: `docs/decisions/`, `docs/adr/`, and any `src/*/docs/adr/`. Note the filename pattern in use (`ADR-0001-slug.md`, `0001-slug.md`).
@@ -46,7 +46,7 @@ Read whatever exists; don't assume:
 
 Summarise what's present and what's missing. Then take the sections in order. One section, one answer, then the next. Lead each section with the recommended answer so the user can accept it in a word. Skip a section entirely when exploration already settled it.
 
-**Section A: Pull request conventions.** Propose what exploration found: base branch, branch prefixes (`feat/`, `fix/`, `chore/` by default), commit style, merge method (squash by default), and the CI checks `ship` waits for. Ask one question: is this right?
+**Section A: Pull request conventions.** Propose what exploration found: base branch, branch prefixes (`feat/`, `fix/`, `chore/` by default), commit style, merge method (squash by default), and the CI checks `land` waits for. Ask one question: is this right?
 
 **Section B: Triage labels.** Ask exactly one question:
 
@@ -60,7 +60,7 @@ Area labels (module, layer, phase) are the repo's own. Record the ones that exis
 
 **Section D: Backlog.** Skip when `docs/tasks/` is absent. When present, ask one question:
 
-> Keep `docs/tasks/<file>.md` as a checklist that `ship` ticks when it closes an issue? (recommended: **yes**)
+> Keep `docs/tasks/<file>.md` as a checklist that `land` ticks when it closes an issue? (recommended: **yes**)
 
 On **no**, record that the backlog is retired and the file is left alone.
 
@@ -152,4 +152,4 @@ Create any missing triage labels now, per Section B.
 
 ### 5. Done
 
-Tell the user the setup is complete and that `to-spec`, `to-tickets`, `triage`, `wayfinder`, `pick-up`, `ship`, `code-review`, `stack-conventions`, `quality-attributes`, and `contract-change` now read from `docs/agents/`. They can edit those files directly later; re-running this skill is only needed to start from scratch.
+Tell the user the setup is complete and that `to-spec`, `to-tickets`, `triage`, `wayfinder`, `pick-up`, `land`, `code-review`, `stack-conventions`, `quality-attributes`, and `contract-change` now read from `docs/agents/`. They can edit those files directly later; re-running this skill is only needed to start from scratch.

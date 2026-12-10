@@ -1,12 +1,12 @@
 ---
 name: git-guardrails
-description: "Install the Claude Code hook that blocks history- and working-tree-destroying git commands (force push, reset --hard, clean -f, checkout ., restore ., deleting the base branch) while leaving push, merge, and feature-branch cleanup allowed for ship. Run once per machine."
+description: "Install the Claude Code hook that blocks history- and working-tree-destroying git commands (force push, reset --hard, clean -f, checkout ., restore ., deleting the base branch) while leaving push, merge, and feature-branch cleanup allowed for land. Run once per machine."
 disable-model-invocation: true
 ---
 
 # Git guardrails
 
-Install a `PreToolUse` hook that intercepts Bash commands and blocks the git operations that destroy work, before they run. Push and PR merge stay allowed: `ship` needs them. What gets blocked is the set of commands whose damage a PR cannot undo.
+Install a `PreToolUse` hook that intercepts Bash commands and blocks the git operations that destroy work, before they run. Push and PR merge stay allowed: `land` needs them. What gets blocked is the set of commands whose damage a PR cannot undo.
 
 ## What gets blocked
 
@@ -15,7 +15,7 @@ Install a `PreToolUse` hook that intercepts Bash commands and blocks the git ope
 - `git reset --hard`
 - `git clean -f`, `git clean -fd`, and every `-f` combination
 - `git checkout .` and `git restore .` (discarding the whole working tree)
-- `git branch -D master` / `main` (feature branches stay deletable, which `ship` relies on)
+- `git branch -D master` / `main` (feature branches stay deletable, which `land` relies on)
 - `git stash drop` and `git stash clear`
 
 When blocked, the agent sees a message saying the user has prevented the command.
