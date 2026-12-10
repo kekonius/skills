@@ -30,13 +30,13 @@ When set to `yes`, external PRs (author association `CONTRIBUTOR`, `FIRST_TIME_C
 - **Create**: `gh pr create --base <base> --title "..." --body "..."`.
 - **Merge method**: _<squash / merge / rebase>_. `gh pr merge <number> --<method> --delete-branch`.
 - **CI checks to wait for**: _<workflow or job names from `.github/workflows/`>_. `gh pr checks <number> --watch` blocks until they finish.
-- **Auto-merge policy**: `ship` merges once every check is green and the PR has no requested changes. A red check is never merged around.
+- **Auto-merge policy**: `land` merges once every check is green and the PR has no requested changes. A red check is never merged around.
 
 ## Backlog
 
 _<one of the two lines below; delete the other>_
 
-- `docs/tasks/<file>.md` is a checklist of tasks, each referencing its issue. When `ship` closes an issue, it ticks the matching task (`- [ ]` to `- [x]`) and adds the closing date, in the same PR or a follow-up commit.
+- `docs/tasks/<file>.md` is a checklist of tasks, each referencing its issue. When `land` closes an issue, it ticks the matching task (`- [ ]` to `- [x]`) and adds the closing date, in the same PR or a follow-up commit.
 - No backlog file. GitHub Issues are the only list of open work.
 
 ## Agent briefs

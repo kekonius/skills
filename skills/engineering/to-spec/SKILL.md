@@ -64,7 +64,7 @@ Every contract another deployable consumes that this spec adds, changes, or remo
 
 - **<contract>** (HTTP API, event or message schema, or shared schema): what is added, changed, or removed. Consumers: <the repos that consume it>.
 
-The tickets behind an entry that changes the OpenAPI surface a frontend consumes through a generated client ship with `contract-change` rather than `ship`. For every other entry, `ship` names the consuming repos in the PR and flags the follow-up change each one needs.
+The tickets behind an entry that changes the OpenAPI surface a frontend consumes through a generated client ship with `contract-change` rather than `land`. For every other entry, `land` names the consuming repos in the PR and flags the follow-up change each one needs.
 
 ## Testing Decisions
 

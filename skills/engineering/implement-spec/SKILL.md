@@ -1,13 +1,13 @@
 ---
 name: implement-spec
-description: "Implement a whole spec AFK on one branch: work its tickets as a task graph with implementer subagents in worktrees across the ready frontier, merge each back, review, and hand off to ship as a single PR."
+description: "Implement a whole spec AFK on one branch: work its tickets as a task graph with implementer subagents in worktrees across the ready frontier, merge each back, review, and hand off to land as a single PR."
 disable-model-invocation: true
 argument-hint: "The spec issue number"
 ---
 
 # Implement spec
 
-You have been given a spec issue. Its tickets are its sub-issues on GitHub, each carrying an agent brief and blocking edges. The goal is **one PR** that implements the entire spec on a single branch, then hands to `ship`.
+You have been given a spec issue. Its tickets are its sub-issues on GitHub, each carrying an agent brief and blocking edges. The goal is **one PR** that implements the entire spec on a single branch, then hands to `land`.
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
@@ -44,6 +44,6 @@ The PR conventions are in `docs/agents/issue-tracker.md`; if it is missing, tell
 
 9. **Clean up worktrees.** `git worktree remove` each implementer worktree and delete its branch.
 
-10. **Hand off.** `gh pr ready <number>`, then call the Skill tool with "ship". Ship merges the PR, which closes the spec and every ticket through the `Closes` lines.
+10. **Hand off.** `gh pr ready <number>`, then call the Skill tool with "land". Land merges the PR, which closes the spec and every ticket through the `Closes` lines.
 
-**Done when:** ship reports the PR merged, the worktrees are gone, and every ticket and the spec are closed.
+**Done when:** land reports the PR merged, the worktrees are gone, and every ticket and the spec are closed.

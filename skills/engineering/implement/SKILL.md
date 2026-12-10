@@ -1,13 +1,13 @@
 ---
 name: implement
-description: "Build one ticket: understand, plan with an ordered task list, stop at the approval gate, then drive tdd slice by slice, record decisions, verify, review, and hand off to ship."
+description: "Build one ticket: understand, plan with an ordered task list, stop at the approval gate, then drive tdd slice by slice, record decisions, verify, review, and hand off to land."
 disable-model-invocation: true
 argument-hint: "An issue number, or nothing to use the brief already in context"
 ---
 
 # Implement
 
-Build the work described by one ticket, on the current branch, and hand the finished branch to `ship`. The ticket is the agent brief loaded by `pick-up`, the issue number passed as an argument (fetch it with `gh issue view <n> --comments`), or, with neither, the spec agreed in this conversation.
+Build the work described by one ticket, on the current branch, and hand the finished branch to `land`. The ticket is the agent brief loaded by `pick-up`, the issue number passed as an argument (fetch it with `gh issue view <n> --comments`), or, with neither, the spec agreed in this conversation.
 
 The domain doc rules are in `docs/agents/domain.md` when the repo has been set up; without them, read `CONTEXT.md` and the ADRs in the area if they exist, and proceed silently if not.
 
@@ -41,7 +41,7 @@ When a decision made while building meets the ADR bar (hard to reverse, surprisi
 
 ### 6. Verify
 
-Run the repo's full verification as `ship` defines it: the documented commands, or the pack's default verify commands from "stack-conventions", including whatever enforces the architecture rules. Everything green.
+Run the repo's full verification as `land` defines it: the documented commands, or the pack's default verify commands from "stack-conventions", including whatever enforces the architecture rules. Everything green.
 
 **Stop if** anything is red: fix it within the loop, or if the fix changes the plan, go back to the user.
 
@@ -51,6 +51,6 @@ Call the Skill tool with "code-review" against the base branch. Fix every hard f
 
 ### 8. Hand off
 
-Call the Skill tool with "ship". The ship report says whether the contract impact needs `contract-change` afterwards.
+Call the Skill tool with "land". The land report says whether the contract impact needs `contract-change` afterwards.
 
-**Done when:** ship reports the PR merged, or has stopped with a reason you have relayed to the user.
+**Done when:** land reports the PR merged, or has stopped with a reason you have relayed to the user.
